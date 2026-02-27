@@ -6,7 +6,7 @@ module Lobby exposing (..)
 import Player exposing (PlayerId)
 import Random
 import TheGame exposing (TheGame, GameSummary)
-
+import Plays exposing (Play (..))
 
 
 type alias LobbyId =
@@ -19,12 +19,11 @@ type GameWrapper
     | Finished GameSummary
 
 
-
--- TODO: Spectators field?
-
-
 type alias Lobby =
     { id : LobbyId
+    , host: PlayerId
+    , t1play : Play
+    , t2play : Play
     , joinCode : String -- the code that players can use to join the game
     , gameWrapper : GameWrapper
     }
@@ -33,6 +32,9 @@ type alias Lobby =
 create : LobbyId -> String -> PlayerId -> Random.Seed -> Lobby
 create lobbyId joinCode playerId _ =
     { id = lobbyId
+    , host = playerId
+    , t1play = None
+    , t2play = None
     , joinCode = joinCode
     , gameWrapper = NotStarted [ playerId ]
     }
@@ -68,14 +70,17 @@ startGame lobby =
             Err NotEnoughPlayers
 
         NotStarted (first :: rest) ->
-            Ok <|
-                (
-                    let
-                        game =
-                            TheGame.create (first ::rest)
-                    in
-                    { lobby | gameWrapper = InProgress game }
-                )
+            if List.isEmpty rest then
+                Err NotEnoughPlayers
+            else    
+                Ok <|
+                    (
+                        let
+                            game =
+                                TheGame.create (first :: rest)
+                        in
+                        { lobby | gameWrapper = InProgress game }
+                    )
                 
 
         InProgress _ ->

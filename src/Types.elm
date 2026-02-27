@@ -9,6 +9,7 @@ import Dict exposing (Dict)
 import Lobby exposing (Lobby, LobbyId)
 import Lamdera
 import Random
+import Plays exposing (Play)
 
 
 
@@ -64,6 +65,8 @@ type FrontendMsg
     | HandleNameInput String
     | HandleNameSubmit
     | HandleStartGameClick
+    | ChooseP1 Play
+    | ChooseP2 Play
 
 
 type ToBackend
@@ -72,12 +75,48 @@ type ToBackend
     | JoinGame String
     | NamePlayer String
     | StartGame LobbyId
+    | T1ButtonClick LobbyId Play
+    | T2ButtonClick LobbyId Play    
 
 
 type BackendMsg
     = NoOpBackendMsg
     | HandleConnect Lamdera.SessionId Lamdera.ClientId
     | HandleDisconnect Lamdera.SessionId Lamdera.ClientId
+    | T1FreeKickRoll (Int, ( Int, Int ))
+    | T1KickOffRoll (Int, ( Int, Int ))
+    | T1OnsideRoll (Int, ( Int, Int ))
+    | T1KickReturnRoll (Int, ( Int, Int ))
+    | T1KickReturnFumbleRoll (Int, ( Int, Int ))
+    | T1PuntRoll (Int, ( Int, Int ))
+    | T1FieldGoalRoll (Int, ( Int, Int ))
+    | T1KickBlockedFumbleRoll (Int, ( Int, Int ))
+    | T1KickPATRoll (Int, ( Int, Int ))
+    | T1TwoPointRoll (Int, ( Int, Int ))
+    | T1PuntReturnRoll (Int, ( Int, Int ))
+    | T1PuntReturnFumbleRoll (Int, ( Int, Int ))
+    | T1InterceptionReturnRoll (Int, ( Int, Int ))
+    | T1InterceptionReturnFumbleRoll (Int, ( Int, Int ))
+    | T1BlockedKickReturnRoll (Int, ( Int, Int ))
+    | T1RunPlayFumbleRoll (Int, ( Int, Int ))
+    | T2FreeKickRoll (Int, ( Int, Int ))
+    | T2KickOffRoll (Int, ( Int, Int ))
+    | T2OnsideRoll (Int, ( Int, Int ))
+    | T2KickReturnRoll (Int, ( Int, Int ))
+    | T2KickReturnFumbleRoll (Int, ( Int, Int ))
+    | T2PuntRoll (Int, ( Int, Int ))
+    | T2FieldGoalRoll (Int, ( Int, Int ))
+    | T2KickBlockedFumbleRoll (Int, ( Int, Int ))
+    | T2KickPATRoll (Int, ( Int, Int ))
+    | T2TwoPointRoll (Int, ( Int, Int ))
+    | T2InterceptionReturnRoll (Int, ( Int, Int ))
+    | T2InterceptionReturnFumbleRoll (Int, ( Int, Int ))
+    | T2PuntReturnRoll (Int, ( Int, Int ))
+    | T2PuntReturnFumbleRoll (Int, ( Int, Int ))
+    | T2BlockedKickReturnRoll (Int, ( Int, Int ))
+    | T2RunPlayFumbleRoll (Int, ( Int, Int ))
+    | ProcessPlay (Int, ( Int, Int ))
+
 
 
 type ToFrontend

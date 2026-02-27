@@ -1,7 +1,14 @@
 module TheGame exposing (..)
 
 import Player exposing (PlayerId)
+import Plays
+    exposing
+        ( Defense(..)
+        , Play(..)
+        )
 
+playsPerQuarter : Int
+playsPerQuarter = 15
 
 type alias TheGame =
     { players: List TheGamePlayer
@@ -14,12 +21,61 @@ type alias TheGamePlayer =
     }
 
 type alias GameModel =
-    { teamk1Score : Int
-    , teamk2Score : Int
+    { quarter : Int
+    , playsLeft : Int
+    , ballOn : Int
+    , down : Int
+    , firstDownMark : Int
+    , possession : Team
+    , team1Score : Int
+    , team2Score : Int
+    , team1TPUsed : Bool
+    , team2TPUsed : Bool
+    , team1Ints : Int
+    , team2Ints : Int
+    , textDisplay : String
+    , t1mode : GameMode
+    , t2mode : GameMode
+    , t1Play : Play
+    , t2Play : Play
     }
+
+type Team
+    = T1
+    | T2
+
+
+type GameMode
+    = KickOff
+    | Offense
+    | Defense
+    | AfterTouchdown
+    | Off
+
 
 type alias GameSummary =
     List TheGamePlayer
+
+initialGameModel : GameModel
+initialGameModel =  
+    { quarter = 1
+    , playsLeft = playsPerQuarter
+    , ballOn = 40
+    , down = 1
+    , firstDownMark = 50
+    , possession = T1
+    , team1Score = 0
+    , team2Score = 0
+    , team1TPUsed = False
+    , team2TPUsed = False
+    , team1Ints = 0
+    , team2Ints = 0
+    , textDisplay = "Welcome to NAFL Field \n Team1 will kick off to start game"
+    , t1mode = KickOff
+    , t2mode = Off
+    , t1Play = None
+    , t2Play = None
+    }
 
 getPlayers : TheGame -> List PlayerId
 getPlayers { players } =
@@ -40,4 +96,4 @@ create playerList =
 
         
     in
-    TheGame players (GameModel 0 0)
+    TheGame players initialGameModel
