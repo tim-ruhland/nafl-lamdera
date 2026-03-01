@@ -116,6 +116,17 @@ setLocalT2ModeOff model =
         _ ->
             ( model )
 
+getPlayerId : Model -> Maybe PlayerId
+getPlayerId model =
+    case model.state of
+        Unconnected ->
+            Nothing
+
+        MainMenu { id } ->
+            Just id
+
+        InGame { id } ->
+            Just id
 
 update : FrontendMsg -> Model -> ( Model, Cmd FrontendMsg )
 update msg model =
@@ -385,6 +396,24 @@ update msg model =
 
                     _ ->
                         ( model, Cmd.none )
+
+        ReturnToMainMenu ->
+            case getPlayerId model of
+                Nothing ->
+                    ( model, Cmd.none )
+
+                Just playerId ->
+                    ( { model
+                        | state =
+                            MainMenu
+                                { id = playerId
+                                , joinCode = ""
+                                , joinCodeIsInvalid = False
+                                , formSubmitted = False
+                                }
+                      }
+                    , Lamdera.sendToBackend ExitLobby
+                    )
 
 updateFromBackend : ToFrontend -> Model -> ( Model, Cmd FrontendMsg )
 updateFromBackend msg model =
@@ -812,6 +841,11 @@ twoPointConversionButton =
         buttonAttributesList
         { onPress = Just (ChooseP1 TwoPoint), label = text "Two Point Conversion" }
 
+leaveGameButton : Element FrontendMsg
+leaveGameButton =
+    Input.button
+        buttonAttributesList
+        { onPress = Just ReturnToMainMenu, label = text "Exit" }
 
 renderTheGame : InGameState -> TheGame -> Element FrontendMsg
 renderTheGame inGameState game =
@@ -1000,7 +1034,9 @@ view model =
     , body =
         [layout [ width fill, height fill ] <|
             column [ centerX, centerY, spacing 16 ] <|
-               [ el [Font.bold, Font.size 64, Font.color (rgb255 0 0 255)] (text "NAFL Football") 
+               [ row [] [ el [Font.bold, Font.size 40, Font.color (rgb255 0 0 255)] (text "NAFL Football  ")
+                        , leaveGameButton
+                        ] 
                , case model.state of
                     Unconnected ->
                         text "connecting..."
@@ -1089,7 +1125,7 @@ view model =
                                         , spacing 16     -- Equivalent to space-y-4 (16px)
                                         ]
                                         [ -- Title
-                                        el [ Font.size 18 ] (text "Game not started") -- text-lg
+                                        row [ Font.size 18 ] [ el [] (text "Game not started ") ] -- text-lg
                                         
                                         -- Join Code
                                         , text ("Join Code: " ++ lobby.joinCode)

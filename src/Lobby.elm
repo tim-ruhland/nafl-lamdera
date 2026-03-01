@@ -39,6 +39,33 @@ create lobbyId joinCode playerId _ =
     , gameWrapper = NotStarted [ playerId ]
     }
 
+removePlayer : PlayerId -> Lobby -> Lobby
+removePlayer removedPlayerId lobby =
+    { lobby
+        | gameWrapper =
+            case lobby.gameWrapper of
+                NotStarted playerIds ->
+                    NotStarted (List.filter ((/=) removedPlayerId) playerIds)
+
+                InProgress game ->
+                    let
+                        newGame = 
+                            TheGame.removePlayer removedPlayerId game
+                    in
+                    InProgress newGame
+
+                Finished players ->
+                    let
+                        newPlayers : GameSummary
+                        newPlayers =
+                            players
+                                |> List.filter
+                                    (\player ->
+                                        player.id /= removedPlayerId
+                                    )
+                    in
+                    Finished newPlayers
+    }
 
 
 

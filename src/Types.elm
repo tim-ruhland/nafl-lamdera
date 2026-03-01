@@ -67,6 +67,7 @@ type FrontendMsg
     | HandleStartGameClick
     | ChooseP1 Play
     | ChooseP2 Play
+    | ReturnToMainMenu
 
 
 type ToBackend
@@ -76,7 +77,8 @@ type ToBackend
     | NamePlayer String
     | StartGame LobbyId
     | T1ButtonClick LobbyId Play
-    | T2ButtonClick LobbyId Play    
+    | T2ButtonClick LobbyId Play 
+    | ExitLobby    
 
 
 type BackendMsg

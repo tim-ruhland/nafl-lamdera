@@ -97,3 +97,12 @@ create playerList =
         
     in
     TheGame players initialGameModel
+
+removePlayer : PlayerId -> TheGame -> TheGame
+removePlayer playerId theGame =
+    let
+        newPlayers =
+            List.filter (.id >> (/=) playerId) theGame.players
+
+    in
+    TheGame newPlayers initialGameModel
