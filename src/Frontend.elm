@@ -889,7 +889,7 @@ renderTheGame inGameState game =
     column [ centerX, centerY ] <|
         [ row
             [ height (px 60)
-            , width (px 480)
+            , width (px 360)
             , Background.color Color.sboard
             , Border.color Color.white
             , Border.solid
@@ -904,7 +904,7 @@ renderTheGame inGameState game =
             ]
         , row
             [ height (px 120)
-            , width (px 480)
+            , width (px 360)
             , Background.color Color.sboard
             , Border.color Color.white
             , Border.solid
@@ -917,7 +917,7 @@ renderTheGame inGameState game =
                     ]
                     (text "TEAM 1")
                 , el
-                    [ Font.size 50
+                    [ Font.size 40
                     , Font.color Color.yellow
                     , Background.color Color.black
                     , centerX
@@ -933,7 +933,7 @@ renderTheGame inGameState game =
                 , centerX
                 ]
                 [ el
-                    [ Font.size 60
+                    [ Font.size 40
                     , Font.color Color.yellow
                     , Background.color Color.black
                     ]
@@ -949,7 +949,7 @@ renderTheGame inGameState game =
                     ]
                     (text "TEAM 2")
                 , el
-                    [ Font.size 50
+                    [ Font.size 40
                     , Font.color Color.yellow
                     , Background.color Color.black
                     , centerX
@@ -960,7 +960,7 @@ renderTheGame inGameState game =
             ]
         , row
             [ height (px 80)
-            , width (px 480)
+            , width (px 360)
             , Background.color Color.sboard
             , Font.color Color.white
             , Font.size 20
@@ -1010,7 +1010,7 @@ renderTheGame inGameState game =
         , row [ centerX ] [(fieldCanvas game)]
         , row
             [ height (px 120)
-            , width (px 480)
+            , width (px 360)
             , paddingXY 0 10
             , Background.color Color.white
             , Font.color Color.black
@@ -1021,7 +1021,7 @@ renderTheGame inGameState game =
             [ paragraph [ alignTop ] [ viewMultilineBoldFirst game.model.textDisplay ]
             ]
         , wrappedRow
-                [ width (px 480)
+                [ width (px 360)
                 , spaceEvenly
                 ]
                 (buttonsList inGameState game)
